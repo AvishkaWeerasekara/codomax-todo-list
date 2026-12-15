@@ -1,8 +1,4 @@
 
-// ==========================================
-// 1. Get HTML Elements
-// ==========================================
-
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
@@ -11,41 +7,61 @@ const totalTasks = document.getElementById("totalTasks");
 const completedTasks = document.getElementById("completedTasks");
 const pendingTasks = document.getElementById("pendingTasks");
 
+const progressBar = document.getElementById("progressBar");
+const progressPercentage = document.getElementById("progressPercentage");
+const currentDate = document.getElementById("currentDate");
 
-// ==========================================
-// 2. Load Tasks from Local Storage
-// ==========================================
-
+// Load saved tasks
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
+// Display current date
+function showCurrentDate() {
+    const today = new Date();
 
-// ==========================================
-// 3. Save Tasks to Local Storage
-// ==========================================
+    currentDate.textContent = today.toLocaleDateString("en-US", {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
 
+// Save tasks to Local Storage
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+// Prevent task text from being interpreted as HTML
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, function (character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
 
-// ==========================================
-// 4. Display Tasks
-// ==========================================
+        return entities[character];
+    });
+}
 
+// Display all tasks
 function displayTasks() {
-
     taskList.innerHTML = "";
 
     if (tasks.length === 0) {
         taskList.innerHTML = `
             <li class="empty-message">
-                No tasks yet. Add your first task!
+                No tasks yet. Add your first task to get started! ✨
             </li>
         `;
+
+        updateStats();
+        return;
     }
 
-    tasks.forEach((task) => {
-
+    tasks.forEach(function (task) {
         const li = document.createElement("li");
 
         if (task.completed) {
@@ -57,9 +73,10 @@ function displayTasks() {
                 type="checkbox"
                 ${task.completed ? "checked" : ""}
                 onchange="toggleTask(${task.id})"
+                aria-label="Mark task as completed"
             >
 
-            <span>${escapeHTML(task.text)}</span>
+            <span class="task-text">${escapeHTML(task.text)}</span>
 
             <div class="task-actions">
                 <button
@@ -79,40 +96,13 @@ function displayTasks() {
         `;
 
         taskList.appendChild(li);
-
     });
 
     updateStats();
 }
 
-
-// ==========================================
-// 5. Escape HTML
-// ==========================================
-
-function escapeHTML(text) {
-
-    return String(text).replace(/[&<>"']/g, (char) => {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[char];
-    });
-
-}
-
-
-// ==========================================
-// 6. Add New Task
-// ==========================================
-
+// Add new task
 function addTask() {
-
     const taskText = taskInput.value.trim();
 
     if (taskText === "") {
@@ -127,26 +117,18 @@ function addTask() {
         completed: false
     };
 
-    tasks.push(newTask);
+    tasks.unshift(newTask);
 
     saveTasks();
-
     displayTasks();
 
     taskInput.value = "";
     taskInput.focus();
-
 }
 
-
-// ==========================================
-// 7. Complete / Uncomplete Task
-// ==========================================
-
+// Complete or uncomplete task
 function toggleTask(id) {
-
-    tasks = tasks.map((task) => {
-
+    tasks = tasks.map(function (task) {
         if (task.id === id) {
             return {
                 ...task,
@@ -155,23 +137,17 @@ function toggleTask(id) {
         }
 
         return task;
-
     });
 
     saveTasks();
-
     displayTasks();
-
 }
 
-
-// ==========================================
-// 8. Edit Task
-// ==========================================
-
+// Edit task
 function editTask(id) {
-
-    const task = tasks.find((task) => task.id === id);
+    const task = tasks.find(function (item) {
+        return item.id === id;
+    });
 
     if (!task) return;
 
@@ -187,76 +163,54 @@ function editTask(id) {
     task.text = updatedText.trim();
 
     saveTasks();
-
     displayTasks();
-
 }
 
-
-// ==========================================
-// 9. Delete Task
-// ==========================================
-
+// Delete task
 function deleteTask(id) {
+    const confirmed = confirm("Are you sure you want to delete this task?");
 
-    const confirmDelete = confirm("Are you sure you want to delete this task?");
+    if (!confirmed) return;
 
-    if (!confirmDelete) return;
-
-    tasks = tasks.filter((task) => task.id !== id);
+    tasks = tasks.filter(function (task) {
+        return task.id !== id;
+    });
 
     saveTasks();
-
     displayTasks();
-
 }
 
-
-// ==========================================
-// 10. Update Task Statistics
-// ==========================================
-
+// Update dashboard statistics and progress
 function updateStats() {
-
     const total = tasks.length;
 
-    const completed = tasks.filter(
-        (task) => task.completed
-    ).length;
+    const completed = tasks.filter(function (task) {
+        return task.completed;
+    }).length;
 
     const pending = total - completed;
 
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
     totalTasks.textContent = total;
-
     completedTasks.textContent = completed;
-
     pendingTasks.textContent = pending;
 
+    progressPercentage.textContent = percentage + "%";
+    progressBar.style.width = percentage + "%";
 }
 
-
-// ==========================================
-// 11. Button Click Event
-// ==========================================
-
+// Event listeners
 addTaskBtn.addEventListener("click", addTask);
 
-
-// ==========================================
-// 12. Enter Key Event
-// ==========================================
-
-taskInput.addEventListener("keydown", (event) => {
-
+taskInput.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
         addTask();
     }
-
 });
 
-
-// ==========================================
-// 13. Load Application
-// ==========================================
-
+// Initialize application
+showCurrentDate();
 displayTasks();

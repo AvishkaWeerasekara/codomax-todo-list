@@ -4,70 +4,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do List</title>
-
-    <!-- CSS File -->
+    <title>TaskFlow | To-Do Manager</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <!-- Main Container -->
-    <div class="container">
+    <div class="app-container">
 
-        <!-- Header -->
-        <header class="header">
-            <h1>My To-Do List</h1>
-            <p>Organize your day, one task at a time.</p>
-        </header>
-
-        <!-- Add Task Section -->
-        <section class="task-input">
-            <input
-                type="text"
-                id="taskInput"
-                placeholder="What needs to be done?"
-            >
-
-            <button id="addTaskBtn">Add Task</button>
-        </section>
-
-        <!-- Task Statistics -->
-        <section class="task-stats">
-            <div class="stat-card">
-                <h2 id="totalTasks">0</h2>
-                <p>Total Tasks</p>
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <h2>TaskFlow</h2>
             </div>
 
-            <div class="stat-card">
-                <h2 id="completedTasks">0</h2>
-                <p>Completed</p>
+            <p class="menu-label">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#tasks" class="nav-item">
+                    <span>☑</span> My Tasks
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <h4>My Workspace</h4>
+                    <p>Personal Account</p>
+                </div>
             </div>
+        </aside>
 
-            <div class="stat-card">
-                <h2 id="pendingTasks">0</h2>
-                <p>Pending</p>
-            </div>
-        </section>
+        <main class="main-content">
 
-        <!-- Task List Section -->
-        <section class="task-section">
-            <h2>My Tasks</h2>
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">WELCOME BACK 👋</p>
+                    <h1>My Dashboard</h1>
+                    <p class="subtitle">Manage your tasks and stay productive.</p>
+                </div>
 
-            <ul id="taskList">
-                <!-- Tasks will appear here -->
-            </ul>
-        </section>
+                <div class="date-display" id="currentDate"></div>
+            </header>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Stay productive. Keep moving forward!</p>
-        </footer>
+            <section class="stats-grid">
 
+                <div class="stat-card total-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card completed-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks finished</p>
+                </div>
+
+                <div class="stat-card pending-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks remaining</p>
+                </div>
+
+            </section>
+
+            <section class="progress-section">
+                <div class="progress-heading">
+                    <div>
+                        <h3>Daily Progress</h3>
+                        <p>Keep going! You're doing great.</p>
+                    </div>
+                    <strong id="progressPercentage">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </section>
+
+            <section class="task-section" id="tasks">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Organize your daily activities.</p>
+                    </div>
+                </div>
+
+                <div class="task-input">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                    >
+                    <button id="addTaskBtn">+ Add Task</button>
+                </div>
+
+                <ul id="taskList"></ul>
+
+            </section>
+
+            <footer class="footer">
+                <p>Made with ♥ | TaskFlow Productivity Manager</p>
+            </footer>
+
+        </main>
     </div>
 
-    <!-- JavaScript File -->
     <script src="js/script.js"></script>
-
 </body>
 </html>
