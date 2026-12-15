@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow | To-Do Manager</title>
+    <meta name="theme-color" content="#f5f7fb">
+    <title>TaskFlow | Productivity Manager</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -46,11 +47,15 @@
                     <p class="subtitle">Manage your tasks and stay productive.</p>
                 </div>
 
-                <div class="date-display" id="currentDate"></div>
+                <div class="topbar-actions">
+                    <div class="date-display" id="currentDate"></div>
+                    <button id="themeToggle" class="theme-toggle" type="button">
+                        🌙 Dark Mode
+                    </button>
+                </div>
             </header>
 
             <section class="stats-grid">
-
                 <div class="stat-card total-card">
                     <div class="stat-top">
                         <span>Total Tasks</span>
@@ -77,13 +82,12 @@
                     <h2 id="pendingTasks">0</h2>
                     <p>Tasks remaining</p>
                 </div>
-
             </section>
 
             <section class="progress-section">
                 <div class="progress-heading">
                     <div>
-                        <h3>Daily Progress</h3>
+                        <h3>Task Progress</h3>
                         <p>Keep going! You're doing great.</p>
                     </div>
                     <strong id="progressPercentage">0%</strong>
@@ -101,48 +105,54 @@
                         <h2>My Tasks</h2>
                         <p>Organize your daily activities.</p>
                     </div>
+
+                    <button id="clearCompletedBtn" class="clear-completed-btn" type="button">
+                        Clear Completed
+                    </button>
                 </div>
 
-               
+                <div class="task-input">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                    >
 
-<div class="task-input">
-    <input
-        type="text"
-        id="taskInput"
-        placeholder="What do you need to do?"
-    >
+                    <select id="taskPriority" aria-label="Task priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
 
-    <select id="taskPriority">
-        <option value="low">Low Priority</option>
-        <option value="medium" selected>Medium Priority</option>
-        <option value="high">High Priority</option>
-    </select>
+                    <select id="taskCategory" aria-label="Task category">
+                        <option value="personal" selected>Personal</option>
+                        <option value="work">Work</option>
+                        <option value="study">Study</option>
+                    </select>
 
-    <input type="date" id="taskDueDate" aria-label="Task due date">
+                    <input type="date" id="taskDueDate" aria-label="Task due date">
 
-    <button id="addTaskBtn">+ Add Task</button>
-</div>
+                    <button id="addTaskBtn" type="button">+ Add Task</button>
+                </div>
 
-<div class="filter-container">
-    <button class="filter-btn active" data-filter="all">All Tasks</button>
-    <button class="filter-btn" data-filter="active">Active</button>
-    <button class="filter-btn" data-filter="completed">Completed</button>
-</div>
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
 
-<div class="search-container">
-    <span class="search-icon">⌕</span>
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="Search your tasks..."
-        autocomplete="off"
-    >
-    <button id="clearSearchBtn" type="button" aria-label="Clear search">×</button>
-</div>
+                <div class="search-container">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search your tasks..."
+                        autocomplete="off"
+                    >
+                    <button id="clearSearchBtn" type="button" aria-label="Clear search">×</button>
+                </div>
 
-<ul id="taskList"></ul>
-
-
+                <ul id="taskList"></ul>
 
             </section>
 
