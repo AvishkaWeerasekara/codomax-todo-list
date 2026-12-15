@@ -103,16 +103,46 @@
                     </div>
                 </div>
 
-                <div class="task-input">
-                    <input
-                        type="text"
-                        id="taskInput"
-                        placeholder="What do you need to do?"
-                    >
-                    <button id="addTaskBtn">+ Add Task</button>
-                </div>
+               
 
-                <ul id="taskList"></ul>
+<div class="task-input">
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="What do you need to do?"
+    >
+
+    <select id="taskPriority">
+        <option value="low">Low Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="high">High Priority</option>
+    </select>
+
+    <input type="date" id="taskDueDate" aria-label="Task due date">
+
+    <button id="addTaskBtn">+ Add Task</button>
+</div>
+
+<div class="filter-container">
+    <button class="filter-btn active" data-filter="all">All Tasks</button>
+    <button class="filter-btn" data-filter="active">Active</button>
+    <button class="filter-btn" data-filter="completed">Completed</button>
+</div>
+
+<div class="search-container">
+    <span class="search-icon">⌕</span>
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search your tasks..."
+        autocomplete="off"
+    >
+    <button id="clearSearchBtn" type="button" aria-label="Clear search">×</button>
+</div>
+
+<ul id="taskList"></ul>
+
+
 
             </section>
 
