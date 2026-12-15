@@ -1,0 +1,317 @@
+
+/* ==============================
+   1. Google Font
+============================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* ==============================
+   2. Global Styles
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   3. Main Container
+============================== */
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==============================
+   4. Header
+============================== */
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   5. Task Input Section
+============================== */
+.task-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.task-input input {
+    flex: 1;
+    padding: 15px 18px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.task-input input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.task-input button {
+    padding: 15px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #6366f1;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.task-input button:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   6. Task Statistics
+============================== */
+.task-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #f8fafc;
+    padding: 22px 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #edf0f5;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+    color: #6366f1;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   7. Task Section
+============================== */
+.task-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+#taskList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* ==============================
+   8. Individual Task
+============================== */
+#taskList li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+#taskList li:hover {
+    border-color: #c7d2fe;
+    background: #f5f6ff;
+}
+
+#taskList li span {
+    flex: 1;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   9. Completed Task
+============================== */
+#taskList li.completed span {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+#taskList li input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   10. Task Action Buttons
+============================== */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.task-actions button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-btn {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.edit-btn:hover {
+    background: #c7d2fe;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+
+/* ==============================
+   11. Empty Task Message
+============================== */
+.empty-message {
+    text-align: center;
+    padding: 30px 15px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   12. Footer
+============================== */
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+}
+
+.footer p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   13. Responsive Design
+============================== */
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 22px 16px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .task-input {
+        flex-direction: column;
+    }
+
+    .task-input button {
+        width: 100%;
+    }
+
+    .task-stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 16px 8px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    #taskList li {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    #taskList li span {
+        font-size: 13px;
+    }
+
+    .task-actions {
+        gap: 5px;
+    }
+
+    .task-actions button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+}
